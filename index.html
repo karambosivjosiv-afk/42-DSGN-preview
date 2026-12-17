@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Блочные превью на заказ</title>
+<meta name="claude:search" content="Сайт студии, которая рисует превью и обложки для видео, стримов и каналов в блочном пиксельном стиле. Посетитель смотрит услуги и цены, считает стоимость в калькуляторе и отправляет заявку в Telegram или на почту. Светлое и тёмное оформление, зелёные пиксельные кнопки. Похоже на лендинг фрилансера-дизайнера.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<style>
+:root{--bg:#f4f8ee;--fg:#16210f;--card:#ffffff;--mut:#53654a;--ac:#3f9b2f;--acd:#2b7220;--ln:#d2dfc2;--sky:#8fd0f5;--sun:#ffd23f;--gr:#4caf3a;--dirt:#8b5a2b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a13;--fg:#e8f3de;--card:#16261c;--mut:#9fb592;--ac:#5ccf47;--acd:#2f8f24;--ln:#2a4032;--sky:#1f3d63;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a13;--fg:#e8f3de;--card:#16261c;--mut:#9fb592;--ac:#5ccf47;--acd:#2f8f24;--ln:#2a4032;--sky:#1f3d63;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.px{font-family:"Press Start 2P",ui-monospace,monospace;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+h1,h2,h3{margin:0 0 12px}
+h1{font-size:clamp(20px,5vw,32px)}
+h2{font-size:clamp(15px,3.4vw,20px);margin-bottom:24px}
+h3{font-size:17px}
+p{margin:0 0 12px;color:var(--mut)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:12px;flex-wrap:wrap}
+nav .logo{font-size:13px;color:var(--ac)}
+nav a{color:var(--fg);text-decoration:none;margin-left:16px;font-size:15px}
+.btn{display:inline-block;background:var(--ac);color:#08210a;border:3px solid var(--acd);box-shadow:0 5px 0 var(--acd);padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;margin:0 6px 10px 0}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--acd)}
+.btn.alt{background:var(--card);color:var(--fg)}
+.hero{display:grid;gap:28px;grid-template-columns:1.1fr 0.9fr;align-items:center;padding-top:24px}
+@media (max-width:760px){.hero{grid-template-columns:1fr}}
+.scene{position:relative;aspect-ratio:16/10;background:var(--sky);border:4px solid var(--acd);overflow:hidden}
+.scene i{position:absolute;display:block}
+.sun{width:14%;aspect-ratio:1;background:var(--sun);right:10%;top:10%}
+.cloud{height:8%;background:#fff;opacity:.9;animation:dr 9s ease-in-out infinite alternate}
+.c1{width:22%;left:8%;top:18%}.c2{width:16%;left:48%;top:30%;animation-duration:12s}
+.ground{left:0;right:0;bottom:0;height:34%;background:var(--dirt)}
+.grass{left:0;right:0;bottom:30%;height:8%;background:var(--gr)}
+.tree{width:8%;height:30%;background:#6b4423;left:14%;bottom:36%}
+.leaf{width:24%;height:22%;background:#2e8b3a;left:6%;bottom:60%}
+.play{width:20%;aspect-ratio:1;background:var(--ac);border:4px solid var(--acd);left:40%;top:30%;display:grid;place-items:center;animation:pl 1.6s ease-in-out infinite}
+.play::after{content:"";border-left:22px solid #08210a;border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+@keyframes dr{from{transform:translateX(-12px)}to{transform:translateX(18px)}}
+@keyframes pl{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:3px solid var(--ln);padding:20px}
+.price{font-size:26px;font-weight:700;color:var(--ac);margin:6px 0}
+.card ul{margin:10px 0 0;padding-left:18px;color:var(--mut)}
+.work{aspect-ratio:16/9;border:3px solid var(--ln);position:relative;overflow:hidden}
+.work b{position:absolute;left:10px;bottom:8px;background:#0008;color:#fff;padding:2px 8px;font-size:13px}
+.w1{background:linear-gradient(#f9a33a 0 55%,#2f4f2a 55%)}.w2{background:linear-gradient(#10204a 0 60%,#e4edf9 60%)}.w3{background:linear-gradient(#7ec8f2 0 50%,#4caf3a 50% 70%,#8b5a2b 70%)}
+.steps{counter-reset:s;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.steps div{background:var(--card);border:3px solid var(--ln);padding:18px 18px 18px 56px;position:relative}
+.steps div::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:16px;width:28px;height:28px;background:var(--ac);color:#08210a;display:grid;place-items:center;font-weight:700}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px 12px;font:inherit;color:var(--fg);background:var(--bg);border:3px solid var(--ln)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac)}
+.row{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+@media (max-width:600px){.row{grid-template-columns:1fr}}
+.total{font-size:30px;font-weight:700;color:var(--ac)}
+.chk{display:flex;gap:8px;align-items:center;margin-top:12px}.chk input{width:auto}
+#out{min-height:120px;font-size:14px}
+.err{color:#d6453a;font-size:14px;margin-top:8px;min-height:20px}
+details{background:var(--card);border:3px solid var(--ln);padding:12px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+footer{padding:28px 0;border-top:3px solid var(--ln);color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><span class="px logo">Блок-превью</span><div><a href="#prices">Цены</a><a href="#works">Работы</a><a href="#order">Заказать</a></div></nav>
+
+<section class="hero">
+<div>
+<h1 class="px">Превью, на которые хочется нажать</h1>
+<p>Рисую обложки для видео, стримов и каналов в блочном пиксельном стиле. Быстро, ярко и под ваш формат: YouTube, TikTok, Twitch.</p>
+<a class="btn" href="#order">Заказать превью</a><a class="btn alt" href="#prices">Смотреть цены</a>
+</div>
+<div class="scene" role="img" aria-label="Пример превью: блочный пейзаж с кнопкой воспроизведения">
+<i class="sun"></i><i class="cloud c1"></i><i class="cloud c2"></i><i class="tree"></i><i class="leaf"></i><i class="ground"></i><i class="grass"></i><i class="play"></i>
+</div>
+</section>
+
+<section id="prices">
+<h2 class="px">Услуги и цены</h2>
+<div class="grid">
+<div class="card"><h3>Превью для видео</h3><div class="price">600 ₽</div><p>Одна обложка 1280×720.</p><ul><li>2 правки</li><li>Срок 1–2 дня</li></ul></div>
+<div class="card"><h3>Анимированное превью</h3><div class="price">1 500 ₽</div><p>Короткая зацикленная анимация.</p><ul><li>GIF или MP4</li><li>Срок 2–3 дня</li></ul></div>
+<div class="card"><h3>Баннер для канала</h3><div class="price">900 ₽</div><p>Шапка под YouTube, Twitch или VK.</p><ul><li>Под все экраны</li><li>Срок 1–2 дня</li></ul></div>
+<div class="card"><h3>Пакет из 5 превью</h3><div class="price">2 500 ₽</div><p>Единый стиль для серии роликов.</p><ul><li>Выгода 500 ₽</li><li>Срок 4–5 дней</li></ul></div>
+</div>
+</section>
+
+<section id="works">
+<h2 class="px">Примеры работ</h2>
+<div class="grid">
+<div class="work w1"><b>Пример 1</b></div><div class="work w2"><b>Пример 2</b></div><div class="work w3"><b>Пример 3</b></div>
+</div>
+<p style="margin-top:14px">Здесь будут ваши реальные работы: замените эти блоки своими картинками.</p>
+</section>
+
+<section>
+<h2 class="px">Как это работает</h2>
+<div class="steps">
+<div><b>Заявка</b><br>Опишите идею и пришлите референсы.</div>
+<div><b>Оплата</b><br>Предоплата 50%, остальное после согласования.</div>
+<div><b>Эскиз</b><br>Показываю первый вариант и вношу правки.</div>
+<div><b>Готово</b><br>Отдаю файлы в нужном формате.</div>
+</div>
+</section>
+
+<section id="order">
+<h2 class="px">Рассчитать и заказать</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+<div class="card">
+<h3>Калькулятор</h3>
+<label for="type">Что нужно</label>
+<select id="type"><option value="video">Превью для видео</option><option value="anim">Анимированное превью</option><option value="banner">Баннер для канала</option><option value="pack">Пакет из 5 превью</option></select>
+<label for="qty">Количество</label>
+<input id="qty" type="number" min="1" max="50" value="1">
+<div class="chk"><input id="rush" type="checkbox"><label for="rush" style="margin:0">Срочно (+30%)</label></div>
+<p style="margin-top:16px">Примерная стоимость</p>
+<div class="total" id="sum">600 ₽</div>
+</div>
+<div class="card">
+<h3>Заявка</h3>
+<div class="row"><div><label for="name">Имя</label><input id="name" placeholder="Как к вам обращаться"></div><div><label for="contact">Telegram или почта</label><input id="contact" placeholder="@ник или e-mail"></div></div>
+<label for="brief">Описание и референсы</label>
+<textarea id="brief" rows="4" placeholder="Тема ролика, цвета, текст на превью, ссылки на примеры"></textarea>
+<div class="err" id="err"></div>
+<button class="btn" id="make" type="button">Собрать заявку</button>
+</div>
+</div>
+<div class="card" id="result" style="margin-top:18px;display:none">
+<h3>Ваша заявка готова</h3>
+<textarea id="out" rows="6" readonly></textarea>
+<p style="margin-top:12px">Скопируйте текст или отправьте его одной кнопкой.</p>
+<button class="btn alt" id="copy" type="button">Копировать</button>
+<a class="btn" id="tg" href="#order" target="_blank" rel="noopener">Отправить в Telegram</a>
+<a class="btn alt" id="mail" href="#order">Отправить на почту</a>
+<span id="ok" style="color:var(--ac);font-size:14px"></span>
+</div>
+</section>
+
+<section>
+<h2 class="px">Частые вопросы</h2>
+<details><summary>Сколько времени занимает работа?</summary><p style="margin-top:8px">Обычно 1–2 дня для одного превью. Срочные заказы делаю за день с наценкой 30%.</p></details>
+<details><summary>Сколько правок входит в цену?</summary><p style="margin-top:8px">Две бесплатные правки по эскизу, дальше по договорённости.</p></details>
+<details><summary>В каком виде вы отдаёте файлы?</summary><p style="margin-top:8px">PNG или JPG для превью, GIF или MP4 для анимации, исходники по запросу.</p></details>
+<details><summary>Можно ли использовать свои картинки и скриншоты?</summary><p style="margin-top:8px">Да, присылайте материалы, я встрою их в оформление.</p></details>
+</section>
+
+<footer>© Блок-превью. Все права защищены. Это независимый дизайн-проект, не связанный с создателями игр.</footer>
+</div>
+
+<script>
+var TG="your_nick",EMAIL="you@example.com";
+var PR={video:600,anim:1500,banner:900,pack:2500};
+function $(i){return document.getElementById(i)}
+function calc(){var q=Math.min(50,Math.max(1,parseInt($("qty").value,10)||1));var t=PR[$("type").value]*q;if($("rush").checked)t=Math.round(t*1.3);$("sum").textContent=t.toLocaleString("ru-RU")+" ₽";return t}
+["type","qty","rush"].forEach(function(i){$(i).addEventListener("input",calc);$(i).addEventListener("change",calc)});
+$("make").addEventListener("click",function(){
+var n=$("name").value.trim(),c=$("contact").value.trim(),b=$("brief").value.trim();
+if(!n||!c){$("err").textContent="Укажите имя и контакт, чтобы я мог ответить.";return}
+$("err").textContent="";
+var sel=$("type");var txt="Здравствуйте! Хочу заказать превью.\nУслуга: "+sel.options[sel.selectedIndex].text+"\nКоличество: "+$("qty").value+"\nСрочно: "+($("rush").checked?"да":"нет")+"\nПримерная цена: "+calc().toLocaleString("ru-RU")+" ₽\nИмя: "+n+"\nКонтакт: "+c+"\nОписание: "+(b||"—");
+$("out").value=txt;$("result").style.display="block";
+$("tg").href="https://t.me/"+TG+"?text="+encodeURIComponent(txt);
+$("mail").href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Заказ превью")+"&body="+encodeURIComponent(txt);
+$("result").scrollIntoView({block:"nearest"});
+});
+$("copy").addEventListener("click",function(){
+var o=$("out");o.select();var done=false;
+try{done=document.execCommand("copy")}catch(e){}
+$("ok").textContent=done?"Скопировано":"Выделите текст и скопируйте вручную";
+});
+calc();
+</script>
+</body>
+</html>
